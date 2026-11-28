@@ -241,8 +241,9 @@ review:
     the library theorem. The compared statement is the same Lean term in
     Challenge.lean and in Solution.lean, and the same as that of the library
     theorem, checked by printing the three with pp.all from separate
-    environments. Comparator runs in CI on Linux; its sandbox needs Linux, so it
-    was not run on the macOS machine where the extract was made. No
+    environments. Comparator (the toolchain's lake comparator, sandboxed with
+    bubblewrap on Linux) ran in this repository's CI on commit 0c87279: the
+    con-ron, NanoDa and Lean kernels each accepted the solution. No
     mathematician has reviewed the Lean code, and the Challenge statement has
     not been reviewed against the sources by anyone independent of its authors.
 
