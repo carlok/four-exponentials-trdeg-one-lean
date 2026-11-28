@@ -1,9 +1,10 @@
 # The four exponentials theorem in transcendence degree one in Lean 4
 
 This repository holds one theorem and its proof, extracted from a larger
-library so that it can be checked on its own, in the form that
-[Palomar](https://palomar-registry.org/), a registry of machine-checked proofs,
-accepts.
+library so that it can be checked on its own. It is registered in
+[Palomar](https://palomar-registry.org/), a registry of machine-checked proofs, as
+[PALOMAR-2026-11-28-000054](https://palomar-registry.org/entry?id=PALOMAR-2026-11-28-000054&version=1)
+(version 1, at commit `0c87279`).
 
 **Theorem** (Waldschmidt 1973; Brownawell 1974). Let λ₁₁, λ₁₂, λ₂₁, λ₂₂ be
 non-zero logarithms of algebraic numbers with λ₁₁λ₂₂ = λ₁₂λ₂₁, generating a
