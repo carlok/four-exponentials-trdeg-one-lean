@@ -1,0 +1,268 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# formalization.yaml v0.4
+version: "v0.4"
+
+project:
+  name: "The four exponentials theorem in transcendence degree one"
+  description: >-
+    A Lean 4 and Mathlib proof of the four exponentials theorem in
+    transcendence degree one, due to Waldschmidt (1973) and Brownawell (1974):
+    if λ₁₁, λ₁₂, λ₂₁, λ₂₂ are non-zero complex numbers whose exponentials are
+    algebraic, with λ₁₁λ₂₂ = λ₁₂λ₂₁, and the field they generate has
+    transcendence degree at most one over ℚ, then the rows or the columns of
+    the matrix (λᵢⱼ) are linearly dependent over ℚ. Without the hypothesis on
+    the transcendence degree this is the four exponentials conjecture, which is
+    open. The proof is Waldschmidt's of 1973 with the tools of his 1971 paper:
+    the field is presented over ℚ(ω) for a transcendental ω; Siegel's lemma
+    gives an auxiliary function Σ c(i,j,h) zⁱ e^{(j x₁ + h x₂) z} with many
+    zeros; an extrapolation and a zero count for exponential polynomials,
+    which needs no separation between the frequencies, show that one of its
+    derivatives does not vanish on the grid; norms down to ℚ(ω) give integer
+    polynomials that are too small at ω; and Gel'fond's transcendence
+    criterion, in Waldschmidt's form, makes ω algebraic. No lower bound for
+    linear forms in logarithms and no zero estimate of Philippon's kind is
+    used. This repository is a self-contained extract of the theorem from the
+    library github.com/carlok/diaz-modulus-lean, which is the canonical home of
+    the proof. One module, the Lindemann–Weierstrass development behind
+    Hermite–Lindemann, is Yuyang Zhao's work from the unmerged Mathlib pull
+    request #28013 (Apache-2.0).
+  authors:
+    - "Carlo Perassi"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Carlo Perassi"
+
+# No `repository` block: this repository contains the whole proof development.
+
+classification:
+  arxiv: ["math.NT", "cs.LO"]
+  msc2020: ["11J81", "11J85", "68V20"]
+
+sources:
+  - title: "Solution du huitième problème de Schneider"
+    authors:
+      - "M. Waldschmidt"
+    type: "paper"
+    location: "J. Number Theory 5 (1973), 191–202, Cor. 4"
+    relationship: formalizes
+    note: >-
+      Corollary 4 is the theorem. The Lean proof follows the proof of this
+      paper (the presentation of the field at the opening of §III, the
+      auxiliary function of Lemme 4, the extrapolation of Lemme 5, the
+      non-vanishing of Lemme 6 and the norms of Lemme 7), with the
+      transcendence criterion and the zero count of Waldschmidt 1971. The
+      printed proof meets one hypothesis of its Lemme 2 with Gel'fond's bound
+      for linear forms in two logarithms; the 1971 zero count, which needs no
+      separation between the frequencies, makes that hypothesis unnecessary. It
+      is a formal proof in that method, not a line-by-line transcription of the
+      paper. The corollary number is the one Roy and
+      Waldschmidt (1995) give.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "The algebraic independence of certain numbers related by the exponential function"
+    authors:
+      - "W. D. Brownawell"
+    type: "paper"
+    location: "J. Number Theory 6 (1974), 22–31, Cor. 7"
+    relationship: formalizes
+    note: >-
+      Brownawell proved the theorem independently of Waldschmidt, as Corollary 7
+      (the number Roy and Waldschmidt (1995) give). The Lean statement is the
+      same theorem; the Lean proof follows Waldschmidt's.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Quadratic relations between logarithms of algebraic numbers"
+    authors:
+      - "D. Roy"
+      - "M. Waldschmidt"
+    type: "paper"
+    location: "Proc. Japan Acad. Ser. A 71 (1995), 151–153, Theorem 1"
+    relationship: other
+    note: >-
+      Theorem 1 states the result in an equivalent form: if x₁, x₂ are linearly
+      independent over ℚ, and y₁, y₂ likewise, and ℚ(x₁, x₂, y₁, y₂) has
+      transcendence degree 1 over ℚ, then one of the four numbers exp(xᵢyⱼ) is
+      transcendental. The paper attributes it to Waldschmidt 1973, Cor. 4, and
+      Brownawell 1974, Cor. 7, and gives another proof, which is not the one
+      formalized. The Lean statement was compared with this one when it was
+      posed on Prove2Me; the differences are listed under fidelity.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Indépendance algébrique des valeurs de la fonction exponentielle"
+    authors:
+      - "M. Waldschmidt"
+    type: "paper"
+    location: "Bull. Soc. Math. France 99 (1971), 285–304, §3 (Lemme fondamental) and §4 (Lemme 3)"
+    relationship: background
+    note: >-
+      The two tools of the proof: the transcendence criterion of §3, a
+      refinement of Gel'fond's (FourExponentialsTrdegOne.transcendence_criterion),
+      and the zero count for exponential polynomials in a disc of §4, Lemme 3
+      (FourExponentialsTrdegOne.expPoly_zero_count). Both are formalized here as
+      steps of the proof.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+
+related_formalizations:
+  - id: "https://github.com/carlok/diaz-modulus-lean"
+    relationship: other
+    note: >-
+      The canonical home of this proof, by the same author, and of a wider
+      library on Diaz's conjecture. The theorem has been there as
+      Diaz.four_exponentials_trdeg_one since 2026-09-18. This repository copies
+      its import closure (fifty-five modules, 8,989 lines, at commit
+      c369262ca67aebd1b5bf5ba6a5157ee0f29fd591) with only the changes the Lean
+      module system needs and with the namespaces renamed, so that the theorem
+      can be checked on its own. The proofs are the same; corrections are made
+      there first. The library also proves results not included here.
+  - id: "https://github.com/leanprover-community/mathlib4/pull/28013"
+    relationship: adapts
+    note: >-
+      Yuyang Zhao's Lean proof of the Lindemann–Weierstrass theorem, an unmerged
+      Mathlib pull request released under Apache-2.0.
+      FourExponentialsTrdegOne/Basic/LindemannWeierstrass.lean is the adaptation
+      of it in diaz-modulus-lean to the pinned Mathlib, and keeps his copyright
+      notices; its declarations keep the names the pull request gives them. The
+      proof here uses it only through Hermite–Lindemann.
+
+status:
+  scope: >-
+    Formalized and compared: the four exponentials theorem in transcendence
+    degree one, FourExponentialsTrdegOne.four_exponentials_trdeg_one_theorem in
+    Challenge.lean. For non-zero complex numbers λ₁₁, λ₁₂, λ₂₁, λ₂₂ with
+    algebraic exponentials, λ₁₁λ₂₂ = λ₁₂λ₂₁, and Algebra.trdeg over ℚ of the
+    ℚ-algebra they generate at most 1, the rows or the columns of the matrix
+    (λᵢⱼ) are linearly dependent over ℚ.
+
+    Proved in the library but not compared: the steps of the proof, among them
+    Gel'fond's transcendence criterion in Waldschmidt's form
+    (FourExponentialsTrdegOne.transcendence_criterion), the zero count for
+    exponential polynomials in a disc
+    (FourExponentialsTrdegOne.expPoly_zero_count), Hermite–Lindemann
+    (FourExponentialsTrdegOne.hermite_lindemann_holds) and the
+    Lindemann–Weierstrass theorem (linearIndependent_exp'). The repository also
+    contains library modules that come in through imports and are not used by
+    the proof.
+
+    Not formalized: the four exponentials conjecture, which is open; the
+    equivalent form of Roy and Waldschmidt with pairs x and y, which is not
+    stated separately; and the algebraic independence theorems of Waldschmidt
+    1973 and Brownawell 1974 of which the result is a corollary.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "FourExponentialsTrdegOne.four_exponentials_trdeg_one_theorem"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    - declaration: "FourExponentialsTrdegOne.four_exponentials_trdeg_one"
+      file: "FourExponentialsTrdegOne/Basic/four_exponentials_trdeg_one.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude (Anthropic); the model version was not recorded per proof"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Claude agents (Anthropic) wrote the Lean proofs under Carlo Perassi's
+        direction, one statement at a time, and submitted them to the Prove2Me
+        platform (https://prove2.me), which checked and accepted them. They were
+        then mirrored into diaz-modulus-lean, where the main theorem has been
+        since 2026-09-18. The exception is the Lindemann–Weierstrass module,
+        which is Yuyang Zhao's proof from Mathlib pull request #28013, adapted
+        to the platform's Mathlib revision and submitted to Prove2Me. The proofs
+        use ordinary Mathlib tactics and terms; there is no native_decide.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local machine"
+      prompting_notes: "not recorded"
+    - method: "agent"
+      models: ["Claude Opus 5.5"]
+      framework: "Claude Code"
+      tool_setup: >-
+        A Claude agent made this extract under Carlo Perassi's direction: it
+        copied the fifty-five modules from diaz-modulus-lean, made the
+        module-system changes, and wrote Challenge.lean, Solution.lean, this
+        file, the README and the CI workflow.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local machine"
+      prompting_notes: "not recorded"
+  spend_usd: "not tracked"
+  notes: >-
+    The Lean code and the texts in this repository were written by Claude agents
+    (Anthropic) under the direction of Carlo Perassi, who is responsible for
+    them, except for the Lindemann–Weierstrass module credited above. No claim
+    rests on an assertion by a language model: the proof is checked by Lean's
+    kernel at the pinned toolchain, and the axioms of the compared theorem were
+    audited with #print axioms.
+
+fidelity:
+  divergences: >-
+    None known. The Challenge states the theorem with four non-zero logarithms
+    of algebraic numbers in a matrix of determinant zero, as Roy and
+    Waldschmidt's equivalent form does with the products xᵢyⱼ. Points a reader
+    may weigh:
+
+    (1) The hypothesis is transcendence degree at most 1, where Roy and
+    Waldschmidt write exactly 1. Degree 0 cannot occur: the four numbers would
+    be non-zero algebraic numbers with algebraic exponentials, against
+    Hermite–Lindemann. So the two statements are the same theorem.
+
+    (2) The transcendence degree is Mathlib's Algebra.trdeg ℚ of the
+    ℚ-subalgebra Algebra.adjoin ℚ {λ₁₁, λ₁₂, λ₂₁, λ₂₂} of ℂ, a cardinal. A
+    domain and its field of fractions have the same transcendence degree, so
+    this is the transcendence degree of the field ℚ(λ₁₁, λ₁₂, λ₂₁, λ₂₂).
+
+    (3) The conclusion is the matrix form: rationals a, b, not both zero, with
+    a·(row 1) + b·(row 2) = 0, or with a·(column 1) + b·(column 2) = 0. Roy and
+    Waldschmidt's form, with pairs x₁, x₂ and y₁, y₂ independent over ℚ and the
+    field ℚ(x₁, x₂, y₁, y₂), is equivalent to it but is not stated separately.
+
+    (4) The compared theorem is named
+    FourExponentialsTrdegOne.four_exponentials_trdeg_one_theorem and the
+    library theorem FourExponentialsTrdegOne.four_exponentials_trdeg_one. The
+    names differ only because Challenge and Solution must declare the same name
+    while Solution imports the library. The two statements are the same term.
+
+review:
+  status: "machine-checked; no human expert review of the Lean"
+  reviewers: []
+  notes: >-
+    Checks made: the Prove2Me platform checked and accepted the proofs when they
+    were first submitted. This repository builds with lake build under
+    leanprover/lean4:v4.36.0 with Mathlib v4.36.0. #print axioms lists only
+    propext, Classical.choice and Quot.sound for the compared theorem and for
+    the library theorem. The compared statement is the same Lean term in
+    Challenge.lean and in Solution.lean, and the same as that of the library
+    theorem, checked by printing the three with pp.all from separate
+    environments. Comparator runs in CI on Linux; its sandbox needs Linux, so it
+    was not run on the macOS machine where the extract was made. No
+    mathematician has reviewed the Lean code, and the Challenge statement has
+    not been reviewed against the sources by anyone independent of its authors.
+
+alignment:
+  namespace: "FourExponentialsTrdegOne"
+  statements:
+    - source: "Waldschmidt 1973, Cor. 4; Brownawell 1974, Cor. 7; Roy and Waldschmidt 1995, Theorem 1: the four exponentials theorem in transcendence degree one"
+      lean: "FourExponentialsTrdegOne.four_exponentials_trdeg_one_theorem"
+      module: "Challenge"
+      status: "proved"
+      note: >-
+        l₁₁, l₁₂, l₂₁, l₂₂ : ℂ are the four logarithms; IsAlgebraic ℚ
+        (Complex.exp l) says that exp l is algebraic; l₁₁ * l₂₂ = l₁₂ * l₂₁ is
+        the vanishing determinant; the bound on Algebra.trdeg is the hypothesis
+        on the transcendence degree; the two disjuncts of the conclusion are the
+        dependence of the rows and of the columns over ℚ. Proved by the library
+        theorem FourExponentialsTrdegOne.four_exponentials_trdeg_one.
+
+acknowledgements: >-
+  Yuyang Zhao, whose Lean proof of the Lindemann–Weierstrass theorem (Mathlib
+  pull request #28013) is included in adapted form; the Mathlib community, for
+  Lean 4 and Mathlib; and the Prove2Me platform, where the proofs were first
+  submitted and checked.
